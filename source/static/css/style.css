@@ -103,6 +103,31 @@
     border-radius: 50%;
 }
 
+.publication-author {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.publication-author:hover {
+    color: inherit;
+    text-decoration: none;
+}
+
+.publication-author-avatar {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.publication-author-placeholder {
+    background: #f0edff;
+}
+
 .site-panel h1 {
     margin-bottom: 0.5rem;
     font-size: 1.5rem;

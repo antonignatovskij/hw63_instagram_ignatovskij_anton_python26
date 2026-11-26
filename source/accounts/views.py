@@ -46,7 +46,7 @@ class UserUpdateView(UserPassesTestMixin, UpdateView):
     template_name = 'accounts/update.html'
 
     def test_func(self):
-        return self.get_object() == self.request.user
+        return self.request.user.is_authenticated and self.get_object() == self.request.user
 
     def get_success_url(self):
         return reverse('accounts:profile', kwargs = {'pk': self.object.pk})

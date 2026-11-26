@@ -1,7 +1,5 @@
-from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LogoutView
 from django.urls import path
-from django.views.generic import TemplateView
 from accounts.views import login_view, RegisterView, UserDetailView, UserUpdateView
 
 

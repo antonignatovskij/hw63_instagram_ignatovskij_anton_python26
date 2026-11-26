@@ -1,6 +1,35 @@
 {% for pub in publications %}
-    <div class="card">
-        a
+    <div class="card position-relative mt-10">
+        <div class="card-header">
+            <a class="publication-author position-relative z-2" href="{% url 'accounts:profile' pub.author_id %}">
+                {% if pub.author.avatar %}
+                    <img class="publication-author-avatar" src="{{ pub.author.avatar.url }}" alt="" width="32" height="32">
+                {% else %}
+                    <span class="publication-author-avatar publication-author-placeholder d-inline-flex align-items-center justify-content-center" aria-hidden="true">
+                        <i class="bi bi-person"></i>
+                    </span>
+                {% endif %}
+                <span>{{ pub.author.username }}</span>
+            </a>
+        </div>
+        <div class="card-body position-static">
+            <img class="img-fluid d-block mx-auto" src="{{ pub.picture.url }}" alt="Фото публикации">
+            <p>{{ pub.description }}</p>
+            <p>{{ pub.created_at }}</p>
+            <a class="stretched-link" href="{% url 'insta_app:pub_detail' pub.pk %}">
+                <span class="visually-hidden">Открыть публикацию {{ pub.author.username }}</span>
+            </a>
+        </div>
+        {% if request.user == pub.author %}
+            <div class="card-footer">
+                <a href="{% url 'insta_app:pub_update' pub.pk %}" class="btn btn-outline theme-primary position-relative z-2">
+                    Редактировать
+                </a>
+                <a href="{% url 'insta_app:pub_delete' pub.pk %}" class="btn btn-outline theme-danger position-relative z-2">
+                    Удалить
+                </a>
+            </div>
+        {% endif %}
     </div>
 {% empty %}
     <section class="site-panel">

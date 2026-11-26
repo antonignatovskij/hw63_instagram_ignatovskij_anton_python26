@@ -1,0 +1,1 @@
+from insta_app.models.publication import Publication

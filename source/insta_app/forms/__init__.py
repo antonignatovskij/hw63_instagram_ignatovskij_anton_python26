@@ -1,0 +1,1 @@
+from insta_app.forms.publication_create_form import PublicationCreateForm

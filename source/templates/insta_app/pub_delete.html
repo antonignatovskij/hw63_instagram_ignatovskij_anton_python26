@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}Delete publication{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'insta_app:home' %}" class="btn btn-outline theme-primary mb-10">
+    На главную
+</a>
+
+<div class="card">
+    <div class="card-header">
+        <p class="h3">Удалить публикацию</p>
+    </div>
+    <form method="post" action="{% url 'insta_app:pub_delete' publication.pk %}" class="card-body text-center">
+        {% csrf_token %}
+            <div>
+                <button class="btn-solid theme-danger" type="submit">Удалить</button>
+                <a href="{% url 'insta_app:pub_detail' publication.pk %}" class="btn btn-outline theme-secondary">Вернуться к детальному просмотру</a>
+            </div>
+        </form>
+</div>
+
+{% endblock %}

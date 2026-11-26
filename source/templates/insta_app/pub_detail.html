@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}Publication detail{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <div class="card-header">
+        <a class="publication-author" href="{% url 'accounts:profile' publication.author_id %}">
+            {% if publication.author.avatar %}
+                <img class="publication-author-avatar" src="{{ publication.author.avatar.url }}" alt="" width="32" height="32">
+            {% else %}
+                <span class="publication-author-avatar publication-author-placeholder d-inline-flex align-items-center justify-content-center" aria-hidden="true">
+                    <i class="bi bi-person"></i>
+                </span>
+            {% endif %}
+            <span>{{ publication.author.username }}</span>
+        </a>
+    </div>
+    <div class="card-body">
+        <img class="img-fluid d-block mx-auto" src="{{ publication.picture.url }}" alt="Фото публикации">
+        <p>{{ publication.description }}</p>
+        <p>{{ publication.created_at }}</p>
+        {% if request.user == publication.author %}
+            <div>
+                <a href="{% url 'insta_app:pub_update' publication.pk %}" class="btn btn-outline theme-primary">
+                    Редактировать
+                </a>
+                <a href="{% url 'insta_app:pub_delete' publication.pk %}" class="btn btn-outline theme-danger">
+                    Удалить
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

@@ -5,5 +5,12 @@
 
 {% block content %}
 
+{% if request.user.is_authenticated %}
+    <a href="{% url 'insta_app:pub_create' %}" class="btn-solid theme-primary">Создать публикацию</a>
+{% endif %}
+
+<section class="mt-10">
+    {% include 'partial/publications.html' %}
+</section>
 
 {% endblock %}
