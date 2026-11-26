@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Профиль · Instagram{% endblock %}
+
+{% block content %}
+    <section class="row py-5">
+        <div class="col-3">
+            {% if user.avatar %}
+                <img class="avatar-pic" src="{{ user.avatar.url }}" alt="Фото профиля">
+            {% endif %}
+        </div>
+        <div class="col">
+            <div class="d-flex gap-5">
+                <h5 class="h2">{{ user.get_full_name|default:user.username }}</h5>
+                {% if request.user == user %}
+                    <a href="{% url 'accounts:update' request.user.pk %}" class="btn btn-outline theme-secondary px-">Редактировать</a>
+                {% endif %}
+            </div>
+            <div class="d-flex gap-5 mt-5">
+                <p>{{ user.publications_counter }} Публикаций</p>
+                <p>{{ user.subscriptions_counter }} Подписок</p>
+                <p>{{ user.subscribers_counter }} Подписчиков</p>
+            </div>
+            <div>
+                <p>@{{user.username }}</p>
+                {% if user.bio %}
+                    <p>{{ user.bio }}</p>
+                {% endif %}
+            </div>
+        </div>
+
+
+    </section>
+    <section class="mt-10">
+
+        {% include 'partial/publications.html' %}
+    </section>
+
+{% endblock %}

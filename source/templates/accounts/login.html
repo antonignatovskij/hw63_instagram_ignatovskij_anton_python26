@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <div class="card-header">
+        <p class="h3">Логин</p>
+    </div>
+    <form method="post" class="card-body">
+        {% csrf_token %}
+        {% bootstrap_form form %}
+        <button class="btn-solid theme-primary" type="submit">войти</button>
+    </form>
+</div>
+
+{% endblock %}
