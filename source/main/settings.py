@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'django_bootstrap5',
 
     'accounts',
+    'insta_app',
 ]
 
 MIDDLEWARE = [
