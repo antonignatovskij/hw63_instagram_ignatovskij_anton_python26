@@ -71,6 +71,16 @@
     opacity: 1;
 }
 
+.site-search-submit {
+    flex-shrink: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
 .site-account {
     display: flex;
     align-items: center;

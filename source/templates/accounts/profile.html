@@ -22,9 +22,16 @@
                 <p>{{ user.subscribers_counter }} Подписчиков</p>
             </div>
             <div>
-                <p>@{{user.username }}</p>
+                <p><span class="fw-bold">Username:</span> @{{user.username }}</p>
+                <p><span class="fw-bold">Email:</span> {{ user.email }}</p>
                 {% if user.bio %}
-                    <p>{{ user.bio }}</p>
+                    <p><span class="fw-bold">Bio:</span> {{ user.bio }}</p>
+                {% endif %}
+                {% if user.gender %}
+                    <p><span class="fw-bold">Gender:</span> {{ user.gender }}</p>
+                {% endif %}
+                {% if user.phone_number %}
+                    <p><span class="fw-bold">Phone number:</span> {{ user.phone_number }}</p>
                 {% endif %}
             </div>
         </div>

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}Search Results{% endblock %}
+
+{% block content %}
+
+<div class="mt-5">
+    <h4>Результаты поиска</h4>
+</div>
+{% for user in users %}
+
+    <div class="card p-5 mt-5">
+        <a class="publication-author position-relative z-2" href="{% url 'accounts:profile' user.pk %}">
+            {% if user.avatar %}
+                <img class="publication-author-avatar" src="{{ user.avatar.url }}" alt="" width="34" height="34">
+            {% else %}
+                <span class="publication-author-avatar publication-author-placeholder d-inline-flex align-items-center justify-content-center" aria-hidden="true">
+                    <i class="bi bi-person"></i>
+                </span>
+            {% endif %}
+            <span>{{ user.username }}</span>
+        </a>
+    </div>
+{% empty %}
+    <div class="card">
+        <h3>
+            Ничего не найдено
+        </h3>
+    </div>
+{% endfor %}
+
+
+{% endblock %}

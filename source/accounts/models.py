@@ -18,7 +18,7 @@ class User(AbstractUser):
     subscribers_counter = models.IntegerField(null=False, default=0)
 
     def __str__(self):
-        return f'Профиль пользователя {self.get_full_name()}'
+        return f'{self.pk}: Профиль пользователя {self.username[:30]}'
 
     class Meta:
         verbose_name = 'Профиль'
