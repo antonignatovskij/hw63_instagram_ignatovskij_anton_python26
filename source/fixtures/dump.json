@@ -1,0 +1,882 @@
+[
+{
+  "model": "insta_app.publication",
+  "pk": 3,
+  "fields": {
+    "picture": "pub_pics/ava_4.jpg",
+    "description": "1 1 1 sss",
+    "author": 5,
+    "created_at": "2026-11-27T14:18:23.438Z",
+    "likes_counter": 2,
+    "comments_counter": 2
+  }
+},
+{
+  "model": "insta_app.publication",
+  "pk": 4,
+  "fields": {
+    "picture": "pub_pics/ava_4_1LJEauB.jpg",
+    "description": "2 ll 2 222 lorem lorem",
+    "author": 5,
+    "created_at": "2026-11-27T14:18:46.992Z",
+    "likes_counter": 2,
+    "comments_counter": 4
+  }
+},
+{
+  "model": "insta_app.publication",
+  "pk": 5,
+  "fields": {
+    "picture": "pub_pics/ava_1.jpeg",
+    "description": "3 3 lorem",
+    "author": 5,
+    "created_at": "2026-11-27T14:19:13.660Z",
+    "likes_counter": 2,
+    "comments_counter": 3
+  }
+},
+{
+  "model": "insta_app.publication",
+  "pk": 6,
+  "fields": {
+    "picture": "pub_pics/ava_3.jpeg",
+    "description": "4 4 4 1 assadasdda adsasdasdasdasd",
+    "author": 8,
+    "created_at": "2026-11-27T14:19:29.029Z",
+    "likes_counter": 3,
+    "comments_counter": 3
+  }
+},
+{
+  "model": "insta_app.publication",
+  "pk": 7,
+  "fields": {
+    "picture": "pub_pics/ava_2.jpeg",
+    "description": "w w 5 5 5",
+    "author": 8,
+    "created_at": "2026-11-27T14:19:45.001Z",
+    "likes_counter": 3,
+    "comments_counter": 3
+  }
+},
+{
+  "model": "insta_app.publication",
+  "pk": 8,
+  "fields": {
+    "picture": "pub_pics/ava_3_BJlyjpF.jpeg",
+    "description": "66 6 6 gg gggg mm joja",
+    "author": 8,
+    "created_at": "2026-11-27T14:20:07.689Z",
+    "likes_counter": 3,
+    "comments_counter": 3
+  }
+},
+{
+  "model": "insta_app.publication",
+  "pk": 9,
+  "fields": {
+    "picture": "pub_pics/ava_2_onJVCNK.jpeg",
+    "description": "asdas as as asd12 a  77 7 asasfsf",
+    "author": 6,
+    "created_at": "2026-11-27T14:20:33.581Z",
+    "likes_counter": 2,
+    "comments_counter": 2
+  }
+},
+{
+  "model": "insta_app.publication",
+  "pk": 10,
+  "fields": {
+    "picture": "pub_pics/ava_1_rsp1Xvf.jpeg",
+    "description": "8 asdsaasdasd asddddddddddd adaddd addddddddddddddddd",
+    "author": 6,
+    "created_at": "2026-11-27T14:20:50.804Z",
+    "likes_counter": 2,
+    "comments_counter": 2
+  }
+},
+{
+  "model": "insta_app.publication",
+  "pk": 11,
+  "fields": {
+    "picture": "pub_pics/ava_1_BMqjBJf.jpeg",
+    "description": "9999 yyyyyyyyyyyyyy",
+    "author": 7,
+    "created_at": "2026-11-27T14:21:03.634Z",
+    "likes_counter": 3,
+    "comments_counter": 3
+  }
+},
+{
+  "model": "insta_app.publication",
+  "pk": 12,
+  "fields": {
+    "picture": "pub_pics/ava_3_z0GcYYc.jpeg",
+    "description": "10 aasffmlafasl fsasfajlasfjljlf fssfajlasfljfasjl",
+    "author": 7,
+    "created_at": "2026-11-27T14:21:20.527Z",
+    "likes_counter": 4,
+    "comments_counter": 3
+  }
+},
+{
+  "model": "insta_app.publication",
+  "pk": 13,
+  "fields": {
+    "picture": "pub_pics/ava_2_r34BzDg.jpeg",
+    "description": "11 gg ggggggggg uu",
+    "author": 7,
+    "created_at": "2026-11-27T14:21:34.198Z",
+    "likes_counter": 3,
+    "comments_counter": 3
+  }
+},
+{
+  "model": "insta_app.publication",
+  "pk": 14,
+  "fields": {
+    "picture": "pub_pics/ava_4_GLq4uhn.jpg",
+    "description": "12 12 12 tet tetetetetet wewewew wsws",
+    "author": 7,
+    "created_at": "2026-11-27T14:21:53.823Z",
+    "likes_counter": 3,
+    "comments_counter": 3
+  }
+},
+{
+  "model": "insta_app.publication",
+  "pk": 15,
+  "fields": {
+    "picture": "pub_pics/ava_3_GRIUP2S.jpeg",
+    "description": "13 13",
+    "author": 7,
+    "created_at": "2026-11-27T14:22:14.962Z",
+    "likes_counter": 3,
+    "comments_counter": 3
+  }
+},
+{
+  "model": "insta_app.publication",
+  "pk": 16,
+  "fields": {
+    "picture": "pub_pics/ava_4_IXMREgO.jpg",
+    "description": "14 etet ettttttttt etetete easfasfasf fasfasfasf",
+    "author": 7,
+    "created_at": "2026-11-27T14:22:32.544Z",
+    "likes_counter": 4,
+    "comments_counter": 3
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 2,
+  "fields": {
+    "liker": 7,
+    "publication": 16
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 3,
+  "fields": {
+    "liker": 7,
+    "publication": 12
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 4,
+  "fields": {
+    "liker": 1,
+    "publication": 11
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 5,
+  "fields": {
+    "liker": 1,
+    "publication": 12
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 6,
+  "fields": {
+    "liker": 1,
+    "publication": 13
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 7,
+  "fields": {
+    "liker": 1,
+    "publication": 14
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 8,
+  "fields": {
+    "liker": 1,
+    "publication": 15
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 9,
+  "fields": {
+    "liker": 1,
+    "publication": 16
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 10,
+  "fields": {
+    "liker": 1,
+    "publication": 6
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 11,
+  "fields": {
+    "liker": 1,
+    "publication": 7
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 12,
+  "fields": {
+    "liker": 1,
+    "publication": 8
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 13,
+  "fields": {
+    "liker": 5,
+    "publication": 9
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 14,
+  "fields": {
+    "liker": 5,
+    "publication": 10
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 15,
+  "fields": {
+    "liker": 5,
+    "publication": 11
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 16,
+  "fields": {
+    "liker": 5,
+    "publication": 12
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 17,
+  "fields": {
+    "liker": 5,
+    "publication": 13
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 18,
+  "fields": {
+    "liker": 5,
+    "publication": 14
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 19,
+  "fields": {
+    "liker": 5,
+    "publication": 15
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 20,
+  "fields": {
+    "liker": 5,
+    "publication": 16
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 21,
+  "fields": {
+    "liker": 6,
+    "publication": 11
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 22,
+  "fields": {
+    "liker": 6,
+    "publication": 12
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 23,
+  "fields": {
+    "liker": 6,
+    "publication": 13
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 24,
+  "fields": {
+    "liker": 6,
+    "publication": 14
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 25,
+  "fields": {
+    "liker": 6,
+    "publication": 15
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 26,
+  "fields": {
+    "liker": 6,
+    "publication": 16
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 27,
+  "fields": {
+    "liker": 6,
+    "publication": 6
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 28,
+  "fields": {
+    "liker": 6,
+    "publication": 7
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 29,
+  "fields": {
+    "liker": 6,
+    "publication": 8
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 30,
+  "fields": {
+    "liker": 7,
+    "publication": 3
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 31,
+  "fields": {
+    "liker": 7,
+    "publication": 4
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 32,
+  "fields": {
+    "liker": 7,
+    "publication": 5
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 33,
+  "fields": {
+    "liker": 7,
+    "publication": 6
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 34,
+  "fields": {
+    "liker": 7,
+    "publication": 7
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 35,
+  "fields": {
+    "liker": 7,
+    "publication": 8
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 36,
+  "fields": {
+    "liker": 8,
+    "publication": 3
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 37,
+  "fields": {
+    "liker": 8,
+    "publication": 4
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 38,
+  "fields": {
+    "liker": 8,
+    "publication": 5
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 39,
+  "fields": {
+    "liker": 8,
+    "publication": 9
+  }
+},
+{
+  "model": "insta_app.like",
+  "pk": 40,
+  "fields": {
+    "liker": 8,
+    "publication": 10
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 1,
+  "fields": {
+    "publication": 4,
+    "author": 7,
+    "text": "фыфыфы",
+    "created_at": "2026-11-28T16:02:53.200Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 2,
+  "fields": {
+    "publication": 5,
+    "author": 7,
+    "text": "фывфыфыв",
+    "created_at": "2026-11-28T16:03:21.746Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 3,
+  "fields": {
+    "publication": 4,
+    "author": 7,
+    "text": "фавфупвпв",
+    "created_at": "2026-11-28T16:17:47.471Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 4,
+  "fields": {
+    "publication": 11,
+    "author": 1,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.153Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 5,
+  "fields": {
+    "publication": 12,
+    "author": 1,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.156Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 6,
+  "fields": {
+    "publication": 13,
+    "author": 1,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.158Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 7,
+  "fields": {
+    "publication": 14,
+    "author": 1,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.160Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 8,
+  "fields": {
+    "publication": 15,
+    "author": 1,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.162Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 9,
+  "fields": {
+    "publication": 16,
+    "author": 1,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.164Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 10,
+  "fields": {
+    "publication": 6,
+    "author": 1,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.166Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 11,
+  "fields": {
+    "publication": 7,
+    "author": 1,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.168Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 12,
+  "fields": {
+    "publication": 8,
+    "author": 1,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.171Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 13,
+  "fields": {
+    "publication": 9,
+    "author": 5,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.182Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 14,
+  "fields": {
+    "publication": 10,
+    "author": 5,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.184Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 15,
+  "fields": {
+    "publication": 11,
+    "author": 5,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.186Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 16,
+  "fields": {
+    "publication": 12,
+    "author": 5,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.188Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 17,
+  "fields": {
+    "publication": 13,
+    "author": 5,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.191Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 18,
+  "fields": {
+    "publication": 14,
+    "author": 5,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.193Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 19,
+  "fields": {
+    "publication": 15,
+    "author": 5,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.194Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 20,
+  "fields": {
+    "publication": 16,
+    "author": 5,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.196Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 21,
+  "fields": {
+    "publication": 11,
+    "author": 6,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.207Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 22,
+  "fields": {
+    "publication": 12,
+    "author": 6,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.209Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 23,
+  "fields": {
+    "publication": 13,
+    "author": 6,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.211Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 24,
+  "fields": {
+    "publication": 14,
+    "author": 6,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.212Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 25,
+  "fields": {
+    "publication": 15,
+    "author": 6,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.214Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 26,
+  "fields": {
+    "publication": 16,
+    "author": 6,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.216Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 27,
+  "fields": {
+    "publication": 6,
+    "author": 6,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.218Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 28,
+  "fields": {
+    "publication": 7,
+    "author": 6,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.220Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 29,
+  "fields": {
+    "publication": 8,
+    "author": 6,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.222Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 30,
+  "fields": {
+    "publication": 3,
+    "author": 7,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.234Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 31,
+  "fields": {
+    "publication": 4,
+    "author": 7,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.236Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 32,
+  "fields": {
+    "publication": 5,
+    "author": 7,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.238Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 33,
+  "fields": {
+    "publication": 6,
+    "author": 7,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.240Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 34,
+  "fields": {
+    "publication": 7,
+    "author": 7,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.242Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 35,
+  "fields": {
+    "publication": 8,
+    "author": 7,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.244Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 36,
+  "fields": {
+    "publication": 3,
+    "author": 8,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.253Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 37,
+  "fields": {
+    "publication": 4,
+    "author": 8,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.255Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 38,
+  "fields": {
+    "publication": 5,
+    "author": 8,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.258Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 39,
+  "fields": {
+    "publication": 9,
+    "author": 8,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.259Z"
+  }
+},
+{
+  "model": "insta_app.comment",
+  "pk": 40,
+  "fields": {
+    "publication": 10,
+    "author": 8,
+    "text": "asdasasdadsas",
+    "created_at": "2026-11-28T16:24:27.261Z"
+  }
+}
+]

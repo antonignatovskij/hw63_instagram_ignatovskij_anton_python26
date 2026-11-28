@@ -84,7 +84,7 @@ class UserDetailView(LoginRequiredMixin, DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['publications'] = self.object.publications.order_by('-created_at')
+        context['publications'] = self.object.publications.with_like_state(self.request.user).order_by('-created_at')
         context["is_following"] = self.object.subscribers.filter(subscriber=self.request.user,).exists()
         return context
 

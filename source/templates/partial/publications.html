@@ -21,6 +21,30 @@
             <a class="stretched-link" href="{% url 'insta_app:pub_detail' pub.pk %}">
                 <span class="visually-hidden">Открыть публикацию {{ pub.author.username }}</span>
             </a>
+            <div class="d-flex align-items-center gap-3 mt-3">
+                {% if request.user.is_authenticated %}
+                    <form method="post" action="{% url 'insta_app:pub_like' pub.pk %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                        <button class="btn btn-sm btn-outline-danger position-relative z-2" type="submit"
+                                name="action" value="{% if pub.is_liked %}dislike{% else %}like{% endif %}">
+                            <i class="bi bi-heart{% if pub.is_liked %}-fill{% endif %}" aria-hidden="true"></i>
+                            <span class="visually-hidden">{% if pub.is_liked %}Убрать лайк{% else %}Поставить лайк{% endif %}. Лайков:</span>
+                            {{ pub.likes_counter }}
+                        </button>
+                    </form>
+                {% else %}
+                    <span class="small text-body-secondary">
+                        <i class="bi bi-heart" aria-hidden="true"></i>
+                        <span class="visually-hidden">Лайков:</span> {{ pub.likes_counter }}
+                    </span>
+                {% endif %}
+                <a class="small text-body-secondary text-decoration-none position-relative z-2"
+                   href="{% url 'insta_app:pub_detail' pub.pk %}#comments">
+                    <i class="bi bi-chat" aria-hidden="true"></i>
+                    <span class="visually-hidden">Комментариев:</span> {{ pub.comments_counter }}
+                </a>
+            </div>
         </div>
         {% if request.user == pub.author %}
             <div class="card-body pt-0 d-flex flex-wrap gap-2">
@@ -29,6 +53,19 @@
                 <a class="btn btn-sm btn-outline-danger position-relative z-2"
                    href="{% url 'insta_app:pub_delete' pub.pk %}">Удалить</a>
             </div>
+        {% endif %}
+        {% if show_comment_form and request.user.is_authenticated %}
+            <form class="card-footer bg-body position-relative z-2" method="post"
+                  action="{% url 'insta_app:pub_detail' pub.pk %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <label class="visually-hidden" for="comment-{{ pub.pk }}">Комментарий</label>
+                <div class="input-group">
+                    <input class="form-control" id="comment-{{ pub.pk }}" name="text" type="text"
+                           placeholder="Добавить комментарий" maxlength="1000" required>
+                    <button class="btn btn-outline-primary" type="submit">Отправить</button>
+                </div>
+            </form>
         {% endif %}
     </article>
 {% empty %}

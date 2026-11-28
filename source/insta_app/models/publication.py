@@ -3,7 +3,17 @@ from django.db import models
 
 # Create your models here.
 
+class PublicationQuerySet(models.QuerySet):
+    def with_like_state(self, user):
+        if not user.is_authenticated:
+            return self
+        likes = user.publication_likes.filter(publication_id=models.OuterRef("pk"))
+        return self.annotate(is_liked=models.Exists(likes))
+
+
 class Publication(models.Model):
+    objects = PublicationQuerySet.as_manager()
+
     picture = models.ImageField(null=False, blank=False, upload_to='pub_pics', verbose_name='Картинка')
     description = models.CharField(max_length=500, null=False, blank=False, verbose_name="Описание")
     author = models.ForeignKey(get_user_model(), on_delete=models.CASCADE, null=False, blank=False, related_name='publications')

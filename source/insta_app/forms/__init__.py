@@ -1,1 +1,2 @@
 from insta_app.forms.publication_create_form import PublicationCreateForm
+from insta_app.forms.comment_form import CommentForm
