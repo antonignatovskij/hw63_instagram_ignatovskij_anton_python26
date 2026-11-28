@@ -1,7 +1,7 @@
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.db.models import QuerySet
 from django.views.generic import ListView, CreateView, DetailView, UpdateView, DeleteView
 from django.urls import reverse, reverse_lazy
-
 from insta_app.models import Publication
 from insta_app.forms import PublicationCreateForm
 
@@ -10,6 +10,15 @@ class PublicationListView(ListView):
     model = Publication
     context_object_name = 'publications'
     template_name = 'insta_app/index.html'
+    ordering = ['-created_at']
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        if self.request.user.is_authenticated:
+            author_ids = self.request.user.subscriptions.values_list("subscription_id", flat=True)
+            queryset = queryset.filter(author_id__in=author_ids)
+        return queryset
+
 
 class PublicationDetailView(DetailView):
     model = Publication

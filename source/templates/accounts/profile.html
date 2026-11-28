@@ -3,44 +3,69 @@
 {% block title %}Профиль · Instagram{% endblock %}
 
 {% block content %}
-    <section class="row py-5">
-        <div class="col-3">
-            {% if user.avatar %}
-                <img class="avatar-pic" src="{{ user.avatar.url }}" alt="Фото профиля">
-            {% endif %}
-        </div>
-        <div class="col">
-            <div class="d-flex gap-5">
-                <h5 class="h2">{{ user.get_full_name|default:user.username }}</h5>
-                {% if request.user == user %}
-                    <a href="{% url 'accounts:update' request.user.pk %}" class="btn btn-outline theme-secondary px-">Редактировать</a>
+<section class="card rounded-4 shadow-sm mb-4">
+    <div class="card-body p-4 p-md-5">
+        <div class="d-flex flex-column flex-sm-row align-items-start gap-4">
+            <div class="flex-shrink-0">
+                {% if user.avatar %}
+                    <img class="rounded-circle object-fit-cover" src="{{ user.avatar.url }}"
+                         width="96" height="96" alt="Фото профиля">
+                {% else %}
+                    <i class="bi bi-person-circle display-3 text-body-secondary" aria-hidden="true"></i>
                 {% endif %}
             </div>
-            <div class="d-flex gap-5 mt-5">
-                <p>{{ user.publications_counter }} Публикаций</p>
-                <p>{{ user.subscriptions_counter }} Подписок</p>
-                <p>{{ user.subscribers_counter }} Подписчиков</p>
-            </div>
-            <div>
-                <p><span class="fw-bold">Username:</span> @{{user.username }}</p>
-                <p><span class="fw-bold">Email:</span> {{ user.email }}</p>
+            <div class="flex-grow-1">
+                <div class="d-flex flex-wrap align-items-start justify-content-between gap-2">
+                    <div>
+                        <h1 class="h3 text-break mb-1">{{ user.get_full_name|default:user.username }}</h1>
+                        <p class="text-body-secondary text-break mb-0">@{{ user.username }}</p>
+                    </div>
+                    {% if request.user == user %}
+                        <a href="{% url 'accounts:update' user.pk %}" class="btn btn-outline-secondary btn-sm">
+                            Редактировать
+                        </a>
+                    {% endif %}
+                    {% if request.user != user %}
+                        <form method="post" action="{% url 'accounts:profile' user.pk %}">
+                            {% csrf_token %}
+                            {% if is_following %}
+                                <button class="btn btn-outline-secondary" name="sbcr_type" value="-">
+                                    Отписаться
+                                </button>
+                            {% else %}
+                                <button class="btn btn-primary" name="sbcr_type" value="+">
+                                    Подписаться
+                                </button>
+                            {% endif %}
+                        </form>
+                    {% endif %}
+                </div>
+                <ul class="list-inline border-bottom py-3 mt-2 mb-3">
+                    <li class="list-inline-item me-3"><strong>{{ user.publications_counter }}</strong> публикаций</li>
+                    <li class="list-inline-item me-3"><strong>{{ user.subscriptions_counter }}</strong> подписок</li>
+                    <li class="list-inline-item"><strong>{{ user.subscribers_counter }}</strong> подписчиков</li>
+                </ul>
                 {% if user.bio %}
-                    <p><span class="fw-bold">Bio:</span> {{ user.bio }}</p>
+                    <p class="text-break">{{ user.bio }}</p>
                 {% endif %}
-                {% if user.gender %}
-                    <p><span class="fw-bold">Gender:</span> {{ user.gender }}</p>
-                {% endif %}
-                {% if user.phone_number %}
-                    <p><span class="fw-bold">Phone number:</span> {{ user.phone_number }}</p>
-                {% endif %}
+                <dl class="row small mb-0">
+                    <dt class="col-sm-4 col-lg-3">Электронная почта</dt>
+                    <dd class="col-sm-8 col-lg-9 text-break">{{ user.email }}</dd>
+                    {% if user.gender %}
+                        <dt class="col-sm-4 col-lg-3">Пол</dt>
+                        <dd class="col-sm-8 col-lg-9">{{ user.get_gender_display }}</dd>
+                    {% endif %}
+                    {% if user.phone_number %}
+                        <dt class="col-sm-4 col-lg-3">Телефон</dt>
+                        <dd class="col-sm-8 col-lg-9">{{ user.phone_number }}</dd>
+                    {% endif %}
+                </dl>
             </div>
         </div>
-
-
-    </section>
-    <section class="mt-10">
-
-        {% include 'partial/publications.html' %}
-    </section>
-
+    </div>
+</section>
+<section aria-labelledby="profile-publications">
+    <h2 class="h5 mb-3" id="profile-publications">Публикации</h2>
+    {% include 'partial/publications.html' %}
+</section>
 {% endblock %}

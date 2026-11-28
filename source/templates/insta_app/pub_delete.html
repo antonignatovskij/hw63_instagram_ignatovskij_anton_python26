@@ -1,25 +1,23 @@
 {% extends 'base.html' %}
-{% load django_bootstrap5 %}
 
-{% block title %}Delete publication{% endblock %}
+{% block title %}Удаление публикации · Instagram{% endblock %}
 
 {% block content %}
-
-<a href="{% url 'insta_app:home' %}" class="btn btn-outline theme-primary mb-10">
-    На главную
-</a>
-
-<div class="card">
-    <div class="card-header">
-        <p class="h3">Удалить публикацию</p>
-    </div>
-    <form method="post" action="{% url 'insta_app:pub_delete' publication.pk %}" class="card-body text-center">
-        {% csrf_token %}
-            <div>
-                <button class="btn-solid theme-danger" type="submit">Удалить</button>
-                <a href="{% url 'insta_app:pub_detail' publication.pk %}" class="btn btn-outline theme-secondary">Вернуться к детальному просмотру</a>
+<div class="row justify-content-center">
+    <div class="col-md-9 col-lg-7 col-xl-6">
+        <a class="btn btn-outline-secondary btn-sm mb-3" href="{% url 'insta_app:home' %}">
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i> На главную
+        </a>
+        <div class="card rounded-4 shadow-sm">
+            <div class="card-body p-4 p-md-5">
+                <h1 class="h3 mb-4">Удалить публикацию?</h1>
+                <form method="post" action="{% url 'insta_app:pub_delete' publication.pk %}" class="d-flex flex-wrap gap-2">
+                    {% csrf_token %}
+                    <button class="btn btn-danger" type="submit">Удалить</button>
+                    <a class="btn btn-outline-secondary" href="{% url 'insta_app:pub_detail' publication.pk %}">Отмена</a>
+                </form>
             </div>
-        </form>
+        </div>
+    </div>
 </div>
-
 {% endblock %}

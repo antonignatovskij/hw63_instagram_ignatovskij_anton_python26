@@ -1,12 +1,14 @@
 from django.contrib.auth import get_user_model, login, authenticate
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.db.models import Q
-from django.shortcuts import redirect, render
+from django.http import HttpResponseBadRequest
+from django.shortcuts import redirect, render, get_object_or_404
 from django.urls import reverse
 from django.views.generic import CreateView, UpdateView, DetailView, ListView
 
 from accounts.forms import LoginForm, UserUpdateForm, MyUserCreationForm, SimpleSearchForm
 from main import settings
+from accounts.models import Subscribe, User
 
 
 # Create your views here.
@@ -83,7 +85,35 @@ class UserDetailView(LoginRequiredMixin, DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['publications'] = self.object.publications.order_by('-created_at')
+        context["is_following"] = self.object.subscribers.filter(subscriber=self.request.user,).exists()
         return context
+
+    def post(self, request, *args, **kwargs):
+        subscriber = request.user
+        target = self.get_object()
+        action = request.POST.get("sbcr_type")
+
+        if subscriber != target:
+            pair = {"subscriber": subscriber, "subscription": target}
+            delta = 0
+
+            if action == "+":
+                _, created = Subscribe.objects.get_or_create(**pair)
+                if created:
+                    delta = 1
+            elif action == "-":
+                deleted, _ = Subscribe.objects.filter(**pair).delete()
+                if deleted:
+                    delta = -1
+
+            if delta:
+                subscriber.subscriptions_counter += delta
+                target.subscribers_counter += delta
+                subscriber.save(update_fields=["subscriptions_counter"])
+                target.save(update_fields=["subscribers_counter"])
+
+        return redirect("accounts:profile", pk=target.pk)
+
 
 
 

@@ -1,38 +1,46 @@
 {% extends 'base.html' %}
-{% load django_bootstrap5 %}
 
-{% block title %}Publication detail{% endblock %}
+{% block title %}Публикация · Instagram{% endblock %}
 
 {% block content %}
-
-<div class="card">
-    <div class="card-header">
-        <a class="publication-author" href="{% url 'accounts:profile' publication.author_id %}">
-            {% if publication.author.avatar %}
-                <img class="publication-author-avatar" src="{{ publication.author.avatar.url }}" alt="" width="32" height="32">
-            {% else %}
-                <span class="publication-author-avatar publication-author-placeholder d-inline-flex align-items-center justify-content-center" aria-hidden="true">
-                    <i class="bi bi-person"></i>
-                </span>
-            {% endif %}
-            <span>{{ publication.author.username }}</span>
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+        <a class="btn btn-outline-secondary btn-sm mb-3" href="{% url 'insta_app:home' %}">
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i> К ленте
         </a>
-    </div>
-    <div class="card-body">
-        <img class="img-fluid d-block mx-auto" src="{{ publication.picture.url }}" alt="Фото публикации">
-        <p>{{ publication.description }}</p>
-        <p>{{ publication.created_at }}</p>
-        {% if request.user == publication.author %}
-            <div>
-                <a href="{% url 'insta_app:pub_update' publication.pk %}" class="btn btn-outline theme-primary">
-                    Редактировать
-                </a>
-                <a href="{% url 'insta_app:pub_delete' publication.pk %}" class="btn btn-outline theme-danger">
-                    Удалить
+        <article class="card rounded-4 shadow-sm" aria-label="Публикация {{ publication.author.username }}">
+            <div class="card-body">
+                <a class="d-inline-flex align-items-center gap-2 text-body text-decoration-none fw-semibold"
+                   href="{% url 'accounts:profile' publication.author_id %}">
+                    {% if publication.author.avatar %}
+                        <img class="rounded-circle object-fit-cover flex-shrink-0" src="{{ publication.author.avatar.url }}"
+                             alt="" width="32" height="32">
+                    {% else %}
+                        <i class="bi bi-person-circle fs-4 lh-1 text-body-secondary" aria-hidden="true"></i>
+                    {% endif %}
+                    <span>{{ publication.author.username }}</span>
                 </a>
             </div>
-        {% endif %}
+            <div class="bg-body-tertiary border-top border-bottom">
+                <img class="img-fluid d-block mx-auto" src="{{ publication.picture.url }}" alt="Фото публикации">
+            </div>
+            <div class="card-body">
+                <p class="mb-2 text-break">{{ publication.description }}</p>
+                <time class="small text-body-secondary" datetime="{{ publication.created_at|date:'c' }}">
+                    {{ publication.created_at }}
+                </time>
+                {% if request.user == publication.author %}
+                    <div class="d-flex flex-wrap gap-2 mt-3">
+                        <a href="{% url 'insta_app:pub_update' publication.pk %}" class="btn btn-sm btn-outline-primary">
+                            Редактировать
+                        </a>
+                        <a href="{% url 'insta_app:pub_delete' publication.pk %}" class="btn btn-sm btn-outline-danger">
+                            Удалить
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </article>
     </div>
 </div>
-
 {% endblock %}

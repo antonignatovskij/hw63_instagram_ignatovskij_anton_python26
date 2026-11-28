@@ -1,16 +1,23 @@
 {% extends 'base.html' %}
-{% load django_bootstrap5 %}
 
-{% block title %}Instagram{% endblock %}
+{% block title %}Лента · Instagram{% endblock %}
 
 {% block content %}
-
-{% if request.user.is_authenticated %}
-    <a href="{% url 'insta_app:pub_create' %}" class="btn-solid theme-primary">Создать публикацию</a>
-{% endif %}
-
-<section class="mt-10">
-    {% include 'partial/publications.html' %}
-</section>
-
+<div class="row justify-content-center">
+    <section class="col-lg-8 col-xl-7" aria-labelledby="feed-title">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+            {% if request.user.is_authenticated %}
+                <h1 class="h3 mb-0">Ваши подписки</h1>
+            {% else %}
+                <h1 class="h3 mb-0"></h1>
+            {% endif %}
+            {% if request.user.is_authenticated %}
+                <a href="{% url 'insta_app:pub_create' %}" class="btn btn-primary">
+                    <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Создать публикацию
+                </a>
+            {% endif %}
+        </div>
+        {% include 'partial/publications.html' %}
+    </section>
+</div>
 {% endblock %}

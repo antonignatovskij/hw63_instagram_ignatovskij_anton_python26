@@ -1,3 +1,4 @@
+from django.contrib.auth import get_user_model
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 
@@ -23,3 +24,22 @@ class User(AbstractUser):
     class Meta:
         verbose_name = 'Профиль'
         verbose_name_plural = 'Профили'
+
+
+class Subscribe(models.Model):
+    subscriber = models.ForeignKey(get_user_model(), on_delete=models.CASCADE, related_name='subscriptions', verbose_name='Подписчик')
+    subscription = models.ForeignKey(get_user_model(), on_delete=models.CASCADE, related_name='subscribers', verbose_name='Подписка')
+
+    class Meta:
+        verbose_name = 'Подписка'
+        verbose_name_plural = 'Подписки'
+        constraints = [
+            models.UniqueConstraint(
+                fields=["subscriber", "subscription"],
+                name="unique_subscription",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(subscriber=models.F("subscription")),
+                name="no_self_subscription",
+            ),
+        ]

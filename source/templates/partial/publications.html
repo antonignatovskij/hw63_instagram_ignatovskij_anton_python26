@@ -1,39 +1,40 @@
 {% for pub in publications %}
-    <div class="card position-relative mt-10">
-        <div class="card-header">
-            <a class="publication-author position-relative z-2" href="{% url 'accounts:profile' pub.author_id %}">
+    <article class="card position-relative rounded-4 shadow-sm mb-4">
+        <div class="card-body">
+            <a class="d-inline-flex align-items-center gap-2 text-body text-decoration-none fw-semibold position-relative z-2"
+               href="{% url 'accounts:profile' pub.author_id %}">
                 {% if pub.author.avatar %}
-                    <img class="publication-author-avatar" src="{{ pub.author.avatar.url }}" alt="" width="32" height="32">
+                    <img class="rounded-circle object-fit-cover flex-shrink-0" src="{{ pub.author.avatar.url }}"
+                         alt="" width="32" height="32">
                 {% else %}
-                    <span class="publication-author-avatar publication-author-placeholder d-inline-flex align-items-center justify-content-center" aria-hidden="true">
-                        <i class="bi bi-person"></i>
-                    </span>
+                    <i class="bi bi-person-circle fs-4 lh-1 text-body-secondary" aria-hidden="true"></i>
                 {% endif %}
                 <span>{{ pub.author.username }}</span>
             </a>
         </div>
-        <div class="card-body position-static">
-            <img class="img-fluid d-block mx-auto" src="{{ pub.picture.url }}" alt="Фото публикации">
-            <p>{{ pub.description }}</p>
-            <p>{{ pub.created_at }}</p>
+        <div class="bg-body-tertiary border-top border-bottom">
+            <img class="img-fluid d-block mx-auto" src="{{ pub.picture.url }}" alt="Фото публикации" loading="lazy">
+        </div>
+        <div class="card-body">
+            <p class="mb-2 text-break">{{ pub.description }}</p>
+            <time class="small text-body-secondary" datetime="{{ pub.created_at|date:'c' }}">{{ pub.created_at }}</time>
             <a class="stretched-link" href="{% url 'insta_app:pub_detail' pub.pk %}">
                 <span class="visually-hidden">Открыть публикацию {{ pub.author.username }}</span>
             </a>
         </div>
         {% if request.user == pub.author %}
-            <div class="card-footer">
-                <a href="{% url 'insta_app:pub_update' pub.pk %}" class="btn btn-outline theme-primary position-relative z-2">
-                    Редактировать
-                </a>
-                <a href="{% url 'insta_app:pub_delete' pub.pk %}" class="btn btn-outline theme-danger position-relative z-2">
-                    Удалить
-                </a>
+            <div class="card-body pt-0 d-flex flex-wrap gap-2">
+                <a class="btn btn-sm btn-outline-primary position-relative z-2"
+                   href="{% url 'insta_app:pub_update' pub.pk %}">Редактировать</a>
+                <a class="btn btn-sm btn-outline-danger position-relative z-2"
+                   href="{% url 'insta_app:pub_delete' pub.pk %}">Удалить</a>
             </div>
         {% endif %}
-    </div>
+    </article>
 {% empty %}
-    <section class="site-panel">
-        <h1>Лента</h1>
-        <p>Публикаций пока нет.</p>
-    </section>
+    <div class="card rounded-4 shadow-sm">
+        <div class="card-body p-4 text-center">
+            <p class="mb-0 text-body-secondary">Публикаций пока нет.</p>
+        </div>
+    </div>
 {% endfor %}
