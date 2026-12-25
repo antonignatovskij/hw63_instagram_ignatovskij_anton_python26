@@ -2,7 +2,6 @@ from django.contrib.auth.base_user import AbstractBaseUser
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.contrib.auth.views import redirect_to_login
 from django.db import transaction
-from django.db.models import F
 from django.shortcuts import get_object_or_404, redirect
 from django.views import View
 from django.views.generic import ListView, CreateView, DetailView, UpdateView, DeleteView
@@ -112,13 +111,9 @@ class PublicationLikeView(LoginRequiredMixin, View):
         action = request.POST.get("action")
 
         if action == "like":
-            _, created = Like.objects.get_or_create(liker=request.user, publication=publication)
-            if created:
-                Publication.objects.filter(pk=pk).update(likes_counter=F("likes_counter") + 1)
+            Like.objects.get_or_create(liker=request.user, publication=publication)
         elif action == "dislike":
-            deleted, _ = Like.objects.filter(liker=request.user, publication=publication).delete()
-            if deleted:
-                Publication.objects.filter(pk=pk).update(likes_counter=F("likes_counter") - 1)
+            Like.objects.filter(liker=request.user, publication=publication).delete()
 
         next_url = request.POST.get("next")
         if url_has_allowed_host_and_scheme(
