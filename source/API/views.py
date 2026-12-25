@@ -1,13 +1,12 @@
-from http.client import HTTPException
-
-from rest_framework import viewsets, status
+from rest_framework import viewsets
 from rest_framework.exceptions import PermissionDenied
+from rest_framework.generics import get_object_or_404
 from rest_framework.permissions import IsAuthenticatedOrReadOnly, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from API.serializers import PublicationSerializer
-from insta_app.models import Publication
+from insta_app.models import Publication, Like
 
 
 # Create your views here.
@@ -35,3 +34,14 @@ class PublicationViewSet(viewsets.ModelViewSet):
 class LikeApiView(APIView):
     permission_classes = [IsAuthenticated]
 
+    def post(self, request, publication_id):
+        publication = get_object_or_404(Publication, pk=publication_id)
+        Like.objects.get_or_create(publication=publication, liker=request.user)
+        publication.refresh_from_db(fields=['likes_counter'])
+        return Response({'likes_counter': publication.likes_counter})
+
+    def delete(self, request, publication_id):
+        publication = get_object_or_404(Publication, pk=publication_id)
+        Like.objects.filter(publication=publication, liker=request.user).delete()
+        publication.refresh_from_db(fields=['likes_counter'])
+        return Response({'likes_counter': publication.likes_counter})

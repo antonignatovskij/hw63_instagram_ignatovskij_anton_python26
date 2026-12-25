@@ -23,16 +23,14 @@
             </a>
             <div class="d-flex align-items-center gap-3 mt-3">
                 {% if request.user.is_authenticated %}
-                    <form method="post" action="{% url 'insta_app:pub_like' pub.pk %}">
-                        {% csrf_token %}
-                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                        <button class="btn btn-sm btn-outline-danger position-relative z-2" type="submit"
-                                name="action" value="{% if pub.is_liked %}dislike{% else %}like{% endif %}">
-                            <i class="bi bi-heart{% if pub.is_liked %}-fill{% endif %}" aria-hidden="true"></i>
-                            <span class="visually-hidden">{% if pub.is_liked %}Убрать лайк{% else %}Поставить лайк{% endif %}. Лайков:</span>
-                            {{ pub.likes_counter }}
-                        </button>
-                    </form>
+                    <button type="button" class="btn btn-sm btn-outline-danger position-relative z-2 button_press"
+                            data-url="{% url 'api_v1:publication_like' pub.pk %}"
+                            data-liked="{{ pub.is_liked|yesno:'true,false' }}"
+                            aria-pressed="{{ pub.is_liked|yesno:'true,false' }}">
+                        <i class="bi bi-hand-thumbs-up{% if pub.is_liked %}-fill{% endif %}" aria-hidden="true"></i>
+                        <span class="visually-hidden">Нравится. Лайков:</span>
+                        <span class="like-count">{{ pub.likes_counter }}</span>
+                    </button>
                 {% else %}
                     <span class="small text-body-secondary">
                         <i class="bi bi-heart" aria-hidden="true"></i>
